@@ -12,7 +12,7 @@ export const scrapServices = [
   {
     title: 'Aluminium Scrap', category: 'Non-ferrous metals', label: '03',
     description: 'Profiles, extrusion offcuts, sheets, plates, cast components, and selected frames. Mixed alloys, coatings, and contamination may affect assessment.',
-    image: 'photo-1561503412-852800622772',
+    image: 'https://ik.imagekit.io/3n2eqtqw5/zihad/d812ef5834a406e738031b7916956e13.jpg',
   },
   {
     title: 'Stainless Steel', category: 'Specialty metals', label: '04',
