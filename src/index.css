@@ -632,7 +632,7 @@ h1, h2, h3, h4, .brand, .btn-primary, .btn-secondary, .btn-white, .nav a, .mobil
 .floating-call-button {
   position: fixed;
   z-index: 100;
-  right: 24px;
+  left: 24px;
   bottom: max(24px, env(safe-area-inset-bottom));
   display: grid;
   width: 60px;
@@ -656,7 +656,7 @@ h1, h2, h3, h4, .brand, .btn-primary, .btn-secondary, .btn-white, .nav a, .mobil
 
 @media (max-width: 640px) {
   .floating-call-button {
-    right: 18px;
+    left: 18px;
     bottom: max(18px, env(safe-area-inset-bottom));
     width: 56px;
     height: 56px;
