@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone, Truck } from 'lucide-react'
 import FAQItem from '../shared/FAQItem'
 import PageHero from '../shared/PageHero'
@@ -12,6 +12,7 @@ const faqs = [
 
 export default function Contact() {
   const [submitStatus, setSubmitStatus] = useState('')
+  const submittedRef = useRef(false)
 
   useEffect(() => {
     if (submitStatus !== 'sent' && submitStatus !== 'error') return undefined
@@ -19,14 +20,19 @@ export default function Contact() {
     return () => window.clearTimeout(timeoutId)
   }, [submitStatus])
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
     const fields = Object.fromEntries(data.entries())
     setSubmitStatus('sending')
-    const payload = new URLSearchParams({
-      'form-name': 'quote-enquiry',
+    const netlifyForm = document.querySelector('form[name="quote-enquiry"][data-netlify="true"]')
+    if (!netlifyForm) {
+      setSubmitStatus('error')
+      return
+    }
+
+    Object.entries({
       fullName: fields.fullName || '',
       company: fields.company || '',
       phone: fields.phone || '',
@@ -37,20 +43,26 @@ export default function Contact() {
       quantity: fields.quantity || '',
       condition: fields.condition || '',
       details: fields.details || '',
+    }).forEach(([name, value]) => {
+      const input = netlifyForm.elements.namedItem(name)
+      if (input) input.value = value
     })
 
-    try {
-      const response = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: payload.toString(),
-      })
-      if (!response.ok) throw new Error('Netlify form submission failed')
+    submittedRef.current = true
+    netlifyForm.submit()
+    window.setTimeout(() => {
+      if (!submittedRef.current) return
+      submittedRef.current = false
       setSubmitStatus('sent')
-      form.reset()
-    } catch {
-      setSubmitStatus('error')
-    }
+      document.querySelector('form.quote-form')?.reset()
+    }, 1000)
+  }
+
+  function handleFormFrameLoad() {
+    if (!submittedRef.current) return
+    submittedRef.current = false
+    setSubmitStatus('sent')
+    document.querySelector('form.quote-form')?.reset()
   }
 
   return (
@@ -119,6 +131,12 @@ export default function Contact() {
               <button type="button" aria-label="Close notification" onClick={() => setSubmitStatus('')}>×</button>
             </div>
           )}
+          <iframe
+            name="netlify-form-frame"
+            title="Netlify form submission"
+            style={{ display: 'none' }}
+            onLoad={handleFormFrameLoad}
+          />
         </div>
       </section>
       <section className="section map-section">
