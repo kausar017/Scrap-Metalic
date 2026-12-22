@@ -13,18 +13,15 @@ const faqs = [
 export default function Contact() {
   const [submitStatus, setSubmitStatus] = useState('')
 
-  function submit(event) {
+  async function submit(event) {
     event.preventDefault()
     const form = event.currentTarget
     const data = new FormData(form)
     const fields = Object.fromEntries(data.entries())
-    const providerForm = document.createElement('form')
-    providerForm.action = `https://formsubmit.co/${contactEmail}`
-    providerForm.method = 'POST'
-    providerForm.style.display = 'none'
-
-    const values = {
-      name: fields.fullName || '',
+    setSubmitStatus('sending')
+    const payload = new URLSearchParams({
+      'form-name': 'quote-enquiry',
+      fullName: fields.fullName || '',
       company: fields.company || '',
       phone: fields.phone || '',
       email: fields.email || '',
@@ -34,22 +31,20 @@ export default function Contact() {
       quantity: fields.quantity || '',
       condition: fields.condition || '',
       details: fields.details || '',
-      _subject: `Scrap enquiry from ${fields.fullName || 'website visitor'}`,
-      _template: 'table',
-      _captcha: 'false',
-      _replyto: fields.email || contactEmail,
-    }
-
-    Object.entries(values).forEach(([name, value]) => {
-      const input = document.createElement('input')
-      input.name = name
-      input.value = value
-      providerForm.appendChild(input)
     })
 
-    document.body.appendChild(providerForm)
-    setSubmitStatus('sending')
-    providerForm.submit()
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: payload.toString(),
+      })
+      if (!response.ok) throw new Error('Netlify form submission failed')
+      setSubmitStatus('sent')
+      form.reset()
+    } catch {
+      setSubmitStatus('error')
+    }
   }
 
   return (
@@ -65,7 +60,8 @@ export default function Contact() {
             <div className="contact-detail"><MapPin /><div><span>Office / Yard</span><strong>{contactLocation}</strong></div></div>
             <div className="contact-detail"><Truck /><div><span>Service Areas</span><strong>Dammam and surrounding areas</strong></div></div>
           </aside>
-          <form className="quote-form" onSubmit={submit}>
+          <form className="quote-form" name="quote-enquiry" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" onSubmit={submit}>
+            <input type="hidden" name="form-name" value="quote-enquiry" />
             <div className="section-heading" style={{ marginBottom: 24 }}>
               <span className="eyebrow">Material enquiry</span>
               <h2 style={{ fontSize: 30 }}>Request a Scrap Quote</h2>
