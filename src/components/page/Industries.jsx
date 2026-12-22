@@ -15,7 +15,7 @@ export default function Industries() {
   return (
     <>
       <PageHero eyebrow="Sectors we serve" title="Industries" text="Every site generates different materials and has different access, safety, and scheduling requirements." />
-      <section className="section">
+      <section className="section industries-section">
         <div className="container-shell cards-grid" style={{ gridTemplateColumns: 'repeat(3,1fr)' }}>
           {industries.map(([title, text]) => (
             <div className="card-box" key={title}><div className="card-icon"><Factory size={24} /></div><h3>{title}</h3><p>{text}</p></div>

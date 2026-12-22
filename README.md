@@ -1,4 +1,4 @@
-# Scrap Metalic
+# Dammam Scrap
 
 An English-language website for a Saudi scrap-metal business. It helps commercial and industrial customers explore scrap-metal services, understand the enquiry process, and contact the team by phone or WhatsApp.
 
@@ -47,4 +47,4 @@ npm run preview
 ## Contact
 
 - Phone: [+966 57 255 9181](tel:+966572559181)
-- WhatsApp: [Chat with SCRAP METAL](https://wa.me/966572559181)
+- WhatsApp: [Chat with Dammam Scrap](https://wa.me/966572559181)

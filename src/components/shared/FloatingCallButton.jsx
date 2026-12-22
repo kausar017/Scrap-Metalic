@@ -6,7 +6,7 @@ export default function FloatingCallButton() {
     <a
       className="floating-call-button"
       href={`tel:${contactPhone}`}
-      aria-label={`Call SCRAP METAL at ${contactDisplay}`}
+      aria-label={`Call Dammam Scrap at ${contactDisplay}`}
       title={`Call ${contactDisplay}`}
     >
       <Phone size={25} aria-hidden="true" />

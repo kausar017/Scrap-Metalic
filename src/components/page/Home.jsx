@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Building2, Cable, CheckCircle2, Cog, Construction,
-  Factory, HardHat, MapPin, MessageCircle, Package, Recycle, Scale,
+  Factory, HardHat, MapPin, MessageCircle, Package, Scale,
   ShieldCheck, Warehouse, Wrench,
 } from 'lucide-react'
 import CTA from '../shared/CTA'
@@ -23,9 +23,9 @@ export default function Home() {
       <section className="hero-home">
         <div className="container-shell">
           <div className="hero-content">
-            <span className="eyebrow">Scrap metal collection, buying & recovery</span>
+            <span className="eyebrow">Dammam scrap metal collection, buying & recovery</span>
             <h1>Turn Your Scrap Metal<br /><span className="hero-title-accent">into Valuable Resources</span></h1>
-            <p>From everyday metal scrap to large industrial clear-outs, SCRAP METAL helps businesses assess, collect, and move recyclable metal materials through a clear and practical process.</p>
+            <p>From everyday metal scrap to large industrial clear-outs, Dammam Scrap helps businesses assess, collect, and move recyclable metal materials through a clear and practical process.</p>
             <div className="hero-actions">
               <Link to="/contact" className="btn-primary">Request a Scrap Quote <ArrowRight size={17} /></Link>
               <a href={`https://wa.me/${contactWhatsApp}`} className="btn-white"><MessageCircle size={18} /> WhatsApp Us</a>
