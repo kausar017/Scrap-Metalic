@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Mail, MapPin, MessageCircle, Phone, Truck } from 'lucide-react'
 import FAQItem from '../shared/FAQItem'
 import PageHero from '../shared/PageHero'
@@ -12,6 +12,12 @@ const faqs = [
 
 export default function Contact() {
   const [submitStatus, setSubmitStatus] = useState('')
+
+  useEffect(() => {
+    if (submitStatus !== 'sent' && submitStatus !== 'error') return undefined
+    const timeoutId = window.setTimeout(() => setSubmitStatus(''), 5000)
+    return () => window.clearTimeout(timeoutId)
+  }, [submitStatus])
 
   async function submit(event) {
     event.preventDefault()
@@ -66,9 +72,6 @@ export default function Contact() {
               <span className="eyebrow">Material enquiry</span>
               <h2 style={{ fontSize: 30 }}>Request a Scrap Quote</h2>
             </div>
-            {submitStatus === 'sending' && <div style={{ background: '#edf7f1', color: '#073B27', border: '1px solid #bcd8c8', borderRadius: 7, padding: 12, marginBottom: 18, fontSize: 14 }}>Sending your enquiry...</div>}
-            {submitStatus === 'sent' && <div style={{ background: '#edf7f1', color: '#073B27', border: '1px solid #bcd8c8', borderRadius: 7, padding: 12, marginBottom: 18, fontSize: 14 }}>Thank you. Your enquiry has been sent.</div>}
-            {submitStatus === 'error' && <div style={{ background: '#fff1f1', color: '#9b1c1c', border: '1px solid #efbcbc', borderRadius: 7, padding: 12, marginBottom: 18, fontSize: 14 }}>Unable to send the enquiry. Please try again or email us directly.</div>}
             <div className="form-grid">
               <div className="field"><label>Full Name *</label><input name="fullName" required placeholder="Your name" /></div>
               <div className="field"><label>Company Name</label><input name="company" placeholder="Optional" /></div>
@@ -110,6 +113,12 @@ export default function Contact() {
             <button className="btn-primary" type="submit" disabled={submitStatus === 'sending'}>{submitStatus === 'sending' ? 'Sending...' : 'Send Enquiry'} <ArrowRight size={17} /></button>
             <p style={{ color: '#7b8580', fontSize: 12, margin: '14px 0 0' }}>Submitting an enquiry does not confirm a collection or final purchase price.</p>
           </form>
+          {(submitStatus === 'sent' || submitStatus === 'error') && (
+            <div className={`form-toast ${submitStatus === 'sent' ? 'form-toast-success' : 'form-toast-error'}`} role="status" aria-live="polite">
+              {submitStatus === 'sent' ? 'Thank you. Your enquiry has been sent.' : 'Unable to send the enquiry. Please try again or email us directly.'}
+              <button type="button" aria-label="Close notification" onClick={() => setSubmitStatus('')}>×</button>
+            </div>
+          )}
         </div>
       </section>
       <section className="section map-section">
