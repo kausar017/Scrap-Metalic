@@ -46,5 +46,5 @@ npm run preview
 
 ## Contact
 
-- Phone: [+966 056 193 6270](tel:+9660561936270)
-- WhatsApp: [Chat with Dammam Scrap](https://wa.me/9660561936270)
+- Phone: [+966 56 193 6270](tel:+966561936270)
+- WhatsApp: [Chat with Dammam Scrap](https://wa.me/966561936270)
