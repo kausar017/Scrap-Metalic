@@ -12,6 +12,6 @@ export const nav = [
 
 export const contactPhone = '+966561936270'
 export const contactWhatsApp = '966561936270'
-export const contactDisplay = '+966 56 193 6270'
+export const contactDisplay = '0561936270'
 export const contactEmail = 'forhadmia19807@gmail.com'
 export const contactLocation = 'Dammam, UAE'
